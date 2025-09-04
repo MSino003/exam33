@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 40px;
+            color: #333;
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        a {
+            text-decoration: none;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        p {
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        b {
+            font-size: 20px;
+        }
+
+        .checkout-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #27ae60;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .checkout-btn:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Корзина</h2>
+    <ul>
+        {% for item in cart_items %}
+            <li>
+                <span>{{ item.product.name }} x {{ item.quantity }} = {{ item.product.price|floatformat:2 }}</span>
+                <a href="{% url 'remove_from_cart' item.id %}">❌ Удалить</a>
+            </li>
+        {% empty %}
+            <li>Корзина пуста</li>
+        {% endfor %}
+    </ul>
+    <p><b>Итого: {{ total }}</b></p>
+    {% if cart_items %}
+        <a href="{% url 'checkout' %}" class="checkout-btn">✅ Оформить заказ</a>
+    {% endif %}
+
+</body>
+</html>

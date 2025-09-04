@@ -1,0 +1,341 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Сино — Главная</title>
+  <link rel="icon" href="{% static 'favicon.ico' %}" />
+  <style>
+    :root {
+      --accent: #2b8cff;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --page-bg: #f6f8fb;
+      --radius: 12px;
+      --shadow: 0 6px 18px rgba(20, 20, 40, 0.08);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: #0f172a;
+      line-height: 1.4
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 0 20px
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit
+    }
+
+    .brand .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 12px;
+      font-weight: 600
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: var(--shadow)
+    }
+
+    .ghost {
+      background: transparent;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      padding: 8px 12px;
+      border-radius: 10px
+    }
+
+    header {
+      margin-bottom: 22px
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+      align-items: center;
+      margin: 22px 0
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow)
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 26px
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin: 12px 0 18px
+    }
+
+    .search {
+      display: flex;
+      gap: 8px
+    }
+
+    .search input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e6e9ef
+    }
+
+    .search button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 700
+    }
+
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f0f2f6
+    }
+
+    .card .name {
+      font-weight: 700
+    }
+
+    .price {
+      font-weight: 800;
+      color: var(--accent)
+    }
+
+    .card .actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+
+    footer {
+      margin: 36px 0;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center
+    }
+
+    @media (max-width:800px) {
+      .hero {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="{% url 'home' %}">
+        <div class="logo">S</div>
+        <div>
+          <div style="font-weight:800">Сино</div>
+          <div class="muted" style="font-size:12px">Интернет-магазин</div>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <a href="{% url 'product_list' %}">Товары</a>
+        <a href="{% url 'product_list' %}" style="display:none">(optional)</a>
+        <a href="{% url 'cart_view' %}">Корзина ({{ cart_count|default:0 }})</a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">Профиль</a>
+        <form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}
+          <button class="ghost" type="submit">Выйти</button>
+        </form>
+        {% else %}
+        <a class="ghost" href="{% url 'login' %}">Войти</a>
+        <a class="btn" href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+      </div>
+    </header>
+
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Лучшие товары для дома и жизни</h1>
+        <p>Быстрая доставка, удобная корзина и история покупок в профиле. Выберите, добавьте в корзину и оформи заказ за
+          пару кликов.</p>
+
+        <div class="search" role="search">
+          <form method="get" action="{% url 'product_list' %}" style="display:flex;width:100%">
+            <input name="q" placeholder="Поиск по товарам — например 'чашка', 'лампа'..." aria-label="Поиск товаров" />
+            <button type="submit">Поиск</button>
+          </form>
+        </div>
+
+        <div style="margin-top:14px;font-size:14px;color:var(--muted)">
+          Популярные категории:
+          <strong>Дом</strong>, <strong>Гаджеты</strong>, <strong>Подарки</strong>
+        </div>
+      </div>
+
+      <aside style="display:flex;flex-direction:column;gap:12px">
+        <div class="hero-card" style="text-align:center">
+          <div style="font-size:13px;color:var(--muted)">Быстрая доставка</div>
+          <div style="font-weight:800;font-size:18px;margin-top:6px">Доставляем по всей стране</div>
+          <p class="muted" style="margin-top:8px">Отслеживание и возврат в течение 14 дней.</p>
+        </div>
+
+        <div class="hero-card" style="text-align:center">
+          <div style="font-size:13px;color:var(--muted)">Акция</div>
+          <div style="font-weight:800;font-size:18px;margin-top:6px">Скидка 10% на первый заказ</div>
+          <a class="btn" href="{% url 'product_list' %}" style="display:inline-block;margin-top:10px">Посмотреть
+            товары</a>
+        </div>
+      </aside>
+    </section>
+
+
+    <section>
+      <div class="section-title">
+        <h2 style="margin:0">Новинки</h2>
+        <a class="muted" href="{% url 'product_list' %}">Смотреть все →</a>
+      </div>
+
+      <div class="grid">
+        {% comment %} Передавайте в context: products — queryset первых N товаров {% endcomment %}
+        {% for product in products %}
+        <article class="card">
+          <a href="{% url 'product_detail' product.pk %}" style="text-decoration:none;color:inherit">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <img src="{% static 'img/placeholder-product.png' %}" alt="placeholder">
+            {% endif %}
+            <div class="name">{{ product.name }}</div>
+            <div class="muted">{{ product.description|truncatewords:12 }}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+              <div class="price">{{ product.price }} ₽</div>
+            </div>
+          </a>
+          <div class="actions">
+            <form method="post" action="{% url 'add_to_cart' product.pk %}">
+              {% csrf_token %}
+              <button class="btn" type="submit">В корзину</button>
+            </form>
+            <a class="ghost" href="{% url 'product_detail' product.pk %}">Подробнее</a>
+          </div>
+        </article>
+        {% empty %}
+        <p>Пока нет товаров. Добавь в админке несколько товаров.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+
+    {% if user.is_authenticated %}
+    <section style="margin-top:26px">
+      <div class="section-title">
+        <h3 style="margin:0">Последние в вашем профиле</h3>
+        <a class="muted" href="{% url 'profile' %}">Перейти в профиль →</a>
+      </div>
+      <div style="display:flex;gap:12px;overflow:auto;padding-bottom:6px">
+        {% for item in recent_actions %}
+        <div class="card" style="min-width:210px">
+          <div style="font-size:13px;color:var(--muted)">{{ item.type_display }}</div>
+          <div style="font-weight:700;margin-top:6px">{{ item.product.name }}</div>
+          <div class="muted" style="margin-top:8px">{{ item.timestamp|date:"d M Y H:i" }}</div>
+        </div>
+        {% empty %}
+        <div class="muted">История пуста</div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <footer>
+      © {{ now|date:"Y" }} Сино — Магазин товаров. Сделано с ❤️
+    </footer>
+  </div>
+</body>
+
+</html>

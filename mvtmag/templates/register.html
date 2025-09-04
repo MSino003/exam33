@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сино — Авторизация</title>
+  <style>
+    :root {
+      --accent: #2b8cff;
+      --accent-dark: #1a75e6;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --page-bg: #f6f8fb;
+      --radius: 12px;
+      --shadow: 0 6px 18px rgba(20, 20, 40, 0.08);
+      --text: #0f172a;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    /* Контейнер для формы */
+    .auth-container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    /* Декоративный элемент */
+    .auth-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent), #7c3aed);
+    }
+    
+    /* Заголовок формы */
+    .auth-header {
+      padding: 28px 28px 10px;
+      text-align: center;
+    }
+    
+    .auth-header h1 {
+      font-size: 26px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    
+    .auth-header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    
+    /* Тело формы */
+    .auth-body {
+      padding: 10px 28px 28px;
+    }
+    
+    /* Стили для формы */
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    
+    .form-group label {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+    }
+    
+    .form-group input {
+      padding: 14px 16px;
+      border: 1px solid #e6e9ef;
+      border-radius: var(--radius);
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(43, 140, 255, 0.1);
+    }
+    
+    /* Кнопки */
+    .btn {
+      background: var(--accent);
+      color: white;
+      padding: 14px 20px;
+      border: none;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      text-decoration: none;
+      display: block;
+    }
+    
+    .btn:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+    
+    /* Ссылки */
+    .auth-links {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    
+    .auth-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    .auth-links a:hover {
+      text-decoration: underline;
+    }
+    
+    /* Сообщения */
+    .messages {
+      margin-bottom: 20px;
+    }
+    
+    .message {
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    
+    .message.success {
+      background: #f0fff4;
+      color: #2d7d32;
+      border: 1px solid #c8e6c9;
+    }
+    
+    .message.error {
+      background: #ffebee;
+      color: #c62828;
+      border: 1px solid #ffcdd2;
+    }
+    
+    /* Бренд */
+    .auth-brand {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .auth-brand a {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: white;
+    }
+    
+    .auth-brand .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    
+    .auth-brand .text {
+      text-align: left;
+    }
+    
+    .auth-brand .title {
+      font-weight: 800;
+      font-size: 24px;
+    }
+    
+    .auth-brand .subtitle {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    
+    /* Адаптивность */
+    @media (max-width: 480px) {
+      .auth-container {
+        max-width: 100%;
+      }
+      
+      .auth-header, .auth-body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-brand">
+    <a href="{% url 'home' %}">
+      <div class="logo">S</div>
+      <div class="text">
+        <div class="title">Сино</div>
+        <div class="subtitle">Интернет-магазин</div>
+      </div>
+    </a>
+  </div>
+  <!-- register.html с тем же дизайном -->
+<!-- Измените заголовок и форму регистрации -->
+
+<div class="auth-header">
+  <h1>Создать аккаунт</h1>
+  <p>Присоединяйтесь к нам и получите скидку 10% на первый заказ!</p>
+</div>
+
+<!-- В форме замените поля на те, что нужны для регистрации -->
+<form method="post" class="auth-form">
+  {% csrf_token %}
+  
+  <!-- Добавьте необходимые поля для регистрации -->
+  <div class="form-group">
+    <label for="id_username">Имя пользователя</label>
+    <input type="text" name="username" id="id_username" required autofocus>
+  </div>
+  
+  <div class="form-group">
+    <label for="id_email">Email</label>
+    <input type="email" name="email" id="id_email" required>
+  </div>
+  
+  <div class="form-group">
+    <label for="id_password1">Пароль</label>
+    <input type="password" name="password1" id="id_password1" required>
+  </div>
+  
+  <div class="form-group">
+    <label for="id_password2">Подтверждение пароля</label>
+    <input type="password" name="password2" id="id_password2" required>
+  </div>
+  
+  <button type="submit" class="btn">Создать аккаунт</button>
+</form>
+
+<div class="auth-links">
+  <p>Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+  <p><a href="{% url 'home' %}">← Вернуться на главную</a></p>
+</div>
+    </div>
+  </div>
+</body>
+</html>
